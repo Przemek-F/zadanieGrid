@@ -1,6 +1,7 @@
 package com.example.myapplication;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -15,12 +16,13 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Random;
 
 public class MainActivity extends AppCompatActivity {
 
     Button losuj, mediana, dominanta, suma, max, min, srednia;
-    TextView wynik;
+    TextView wynikTXT;
     EditText ile, od, Do;
     ListView listView;
 
@@ -40,34 +42,63 @@ public class MainActivity extends AppCompatActivity {
         ile = findViewById(R.id.editTextText);
         od = findViewById(R.id.editTextText2);
         Do = findViewById(R.id.editTextText3);
-
+        wynikTXT = findViewById(R.id.textView);
         listView = findViewById(R.id.Listview);
-        losuj.setOnClickListener(v -> {
-            try {
+
+        ArrayList<Integer> liczby = new ArrayList<>();
+
+        ArrayAdapter<Integer> adapter = new ArrayAdapter<>(MainActivity.this, android.R.layout.simple_list_item_1, liczby);
+
+        losuj.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                liczby.clear();
                 int ileLiczb = Integer.parseInt(ile.getText().toString());
                 int min = Integer.parseInt(od.getText().toString());
                 int max = Integer.parseInt(Do.getText().toString());
 
                 if (ileLiczb <= 0) {
-                    Toast.makeText(this, "Podaj liczbę większą od 0", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, "Podaj liczbę większą od 0", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 if (min > max) {
-                    Toast.makeText(this, "Wartość OD nie może być większa od DO", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, "Wartość OD nie może być większa od DO", Toast.LENGTH_SHORT).show();
                     return;
                 }
-                ArrayList<Integer> liczby = new ArrayList<>();
+
                 Random random = new Random();
                 for (int i = 0; i < ileLiczb; i++) {
                     int liczba = random.nextInt(max - min + 1) + min;
                     liczby.add(liczba);
                 }
-                ArrayAdapter<Integer> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, liczby
-                );
+
+
+
                 listView.setAdapter(adapter);
-            } catch (NumberFormatException e) {
-                Toast.makeText(this, "Wypełnij wszystkie pola poprawnymi liczbami", Toast.LENGTH_SHORT).show();
             }
-            });
+        });
+
+        mediana.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                ArrayList<Integer> posortowane = new ArrayList<>(liczby);
+                Collections.sort(posortowane);
+
+                double wynik;
+
+                if (posortowane.size() % 2 != 0) {
+                    wynik = posortowane.get(posortowane.size() / 2);
+                } else {
+                    int srodek1 = posortowane.get(posortowane.size() / 2 - 1);
+                    int srodek2 = posortowane.get(posortowane.size() / 2);
+
+                    wynik = (srodek1 + srodek2) / 2.0;
+                }
+
+               wynikTXT.setText("Mediana: " + wynik);
+
+            }
+        });
     }
 }
