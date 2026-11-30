@@ -76,8 +76,6 @@
         android:layout_width="match_parent"
         android:layout_height="400dp" />
 
-
-
     <androidx.gridlayout.widget.GridLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -143,7 +141,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="TextView"
-            android:textSize="30dp"
+            android:textSize="20dp"
             app:layout_column="0"
             app:layout_row="3"
             app:layout_columnSpan="2"

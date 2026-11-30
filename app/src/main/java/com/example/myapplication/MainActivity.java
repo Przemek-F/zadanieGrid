@@ -58,11 +58,11 @@ public class MainActivity extends AppCompatActivity {
                 int max = Integer.parseInt(Do.getText().toString());
 
                 if (ileLiczb <= 0) {
-                    Toast.makeText(MainActivity.this, "Podaj liczbę większą od 0", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, "podaj liczbę większą od 0", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 if (min > max) {
-                    Toast.makeText(MainActivity.this, "Wartość OD nie może być większa od DO", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, "wartość OD nie może być większa od DO", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -96,7 +96,7 @@ public class MainActivity extends AppCompatActivity {
                     wynik = (srodek1 + srodek2) / 2.0;
                 }
 
-               wynikTXT.setText("Mediana: " + wynik);
+               wynikTXT.setText("mediana: " + wynik);
 
             }
         });
@@ -104,7 +104,76 @@ public class MainActivity extends AppCompatActivity {
         dominanta.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                if (liczby.isEmpty()) {
+                    Toast.makeText(MainActivity.this, "najpierw wylosuj liczby", Toast.LENGTH_SHORT).show();
+                    return;
+                }
 
+                int najczestsza = liczby.get(0);
+                int maxWystapien = 0;
+
+                for (int i = 0; i < liczby.size(); i++) {
+                    int aktualna = liczby.get(i);
+                    int wystapienia = 0;
+
+                    for (int j = 0; j < liczby.size(); j++) {
+                        if (liczby.get(j) == aktualna) {
+                            wystapienia++;
+                        }
+                    }
+
+                    if (wystapienia > maxWystapien) {
+                        maxWystapien = wystapienia;
+                        najczestsza = aktualna;
+                    }
+                }
+
+                if (maxWystapien == 1) {
+                    wynikTXT.setText("brak dominanty");
+                } else {
+                    wynikTXT.setText("dominanta: " + najczestsza + " (występuje " + maxWystapien + " razy)");
+                }
+            }
+        });
+
+        suma.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                int suma = 0;
+
+                for(int i = 0; i < liczby.size() ;i++){
+                    int liczba = liczby.get(i);
+                    suma += liczba;
+                }
+                wynikTXT.setText("suma liczb z listy to: " + suma);
+            }
+        });
+
+        max.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                ArrayList<Integer> posortowane = new ArrayList<>(liczby);
+                Collections.sort(posortowane);
+                Collections.reverse(posortowane);
+
+                int najwieksza = posortowane.get(0);
+
+                wynikTXT.setText("najwieksza wartosc to " + najwieksza);
+            }
+        });
+
+        min.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                ArrayList<Integer> posortowane = new ArrayList<>(liczby);
+                Collections.sort(posortowane);
+
+                int najmniejsza = posortowane.get(0);
+
+                wynikTXT.setText("najmniejsza wartosc to " + najmniejsza);
             }
         });
     }
